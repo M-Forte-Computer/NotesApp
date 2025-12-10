@@ -1,45 +1,54 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// Screens
+import NotesScreen from './screens/NotesScreen';
+import FavoritesScreen from './screens/FavoritesScreen';
+import UserSettings from './screens/UserSettings';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+// Enable native screens for performance (optional but recommended)
+import { enableScreens } from 'react-native-screens';
+enableScreens();
 
+// Tab navigation param list
+export type RootTabParamList = {
+  Notes: undefined;
+  Favorites: undefined;
+  Settings: undefined;
+};
+
+const Tab = createBottomTabNavigator<RootTabParamList>();
+
+const App: React.FC = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: true,        // show titles on top
+          tabBarLabelStyle: { fontSize: 12 },
+        }}
+      >
+        <Tab.Screen
+          name="Notes"
+          component={NotesScreen}
+          options={{ title: 'My Notes' }}
+        />
+
+        <Tab.Screen
+          name="Favorites"
+          component={FavoritesScreen}
+          options={{ title: 'Favorites' }}
+        />
+
+        <Tab.Screen
+          name="Settings"
+          component={UserSettings}
+          options={{ title: 'Settings' }}
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
